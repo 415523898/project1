@@ -1,0 +1,61 @@
+.source-code-surface {
+  --dsw-font-family-code: 'Maple Mono CN', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --source-code-background: #fff;
+}
+
+.source-code-surface :is(pre, code) {
+  font-family: var(--dsw-font-family-code);
+  font-feature-settings: 'calt';
+}
+
+.source-code-surface pre {
+  border: 1px solid #dce1e8;
+  background: var(--source-code-background);
+  color: #19191c;
+  font-weight: 270;
+  tab-size: 4;
+}
+
+.source-code-surface pre code {
+  background: transparent;
+  color: inherit;
+  font-size: var(--dsw-text-row);
+  white-space: inherit;
+}
+
+.source-code-surface [data-copy-kind='code'] > .content-copy-button {
+  --dsw-alias-text-secondary: #536071;
+  --dsw-alias-text-primary: #19191c;
+  --dsw-alias-bg-skeleton: #edf0f5;
+  --dsw-alias-link: #2259a1;
+}
+
+
+.source-code-surface pre :is(.hljs-keyword, .hljs-literal, .hljs-selector-tag, .hljs-tag) {
+  color: #a34927;
+}
+
+.source-code-surface pre :is(.hljs-string, .hljs-regexp) {
+  color: #2d6d37;
+}
+
+.source-code-surface pre .hljs-number {
+  color: #08727d;
+}
+
+.source-code-surface pre :is(.hljs-comment, .hljs-quote) {
+  color: #5f636b;
+  font-style: italic;
+}
+
+.source-code-surface pre :is(.hljs-property, .hljs-attr, .hljs-variable.language_) {
+  color: #934489;
+}
+
+.source-code-surface pre .hljs-title:not(.invoke__, .class_) {
+  color: #1c64aa;
+}
+
+.source-code-surface pre .hljs-meta {
+  color: #75641b;
+}

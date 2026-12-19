@@ -1,0 +1,152 @@
+.note-print {
+  display: none;
+}
+
+.note-print.is-page {
+  display: block;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 40px;
+  color: #111;
+  background: #fff;
+  font-size: 11pt;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.note-print.is-page > h1 {
+  margin: 0 0 1em;
+  font-size: 20pt;
+  line-height: 1.35;
+}
+
+.note-print.is-page .note-tools,
+.note-print.is-page .note-inline-actions,
+.note-print.is-page .note-upload-list,
+.note-print.is-page .note-empty-editor,
+.note-print.is-page .note-revision {
+  display: none !important;
+}
+
+.note-print.is-page .note-edit-surface {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.note-print.is-page .note-document {
+  min-height: 0;
+  padding: 0;
+  outline: 0;
+}
+
+.note-print.is-page .note-document [data-type='details'] > button {
+  display: none;
+}
+
+.note-print.is-page .note-document [data-type='detailsContent'] {
+  display: block !important;
+  height: auto !important;
+  opacity: 1 !important;
+}
+
+.note-print.is-page .note-document [data-note-formula],
+.note-print.is-page .note-document .katex {
+  color: #111;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body:has(> .note-print) > :not(.note-print) {
+    display: none !important;
+  }
+  html:has(.note-print),
+  body:has(.note-print) {
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  body.note-print-page #app > :not(.print-root) {
+    display: none !important;
+  }
+  body.note-print-page .print-root {
+    display: block !important;
+  }
+  .note-print {
+    display: block;
+    color: #111;
+    background: white;
+    font-size: 11pt;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  .note-print.is-page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .note-print :is(h1, h2, h3) {
+    font-weight: 700;
+    break-after: avoid;
+    margin: 1em 0 0.4em;
+  }
+  .note-print h1 {
+    font-size: 18pt;
+  }
+  .note-print h2 {
+    font-size: 15pt;
+  }
+  .note-print h3 {
+    font-size: 13pt;
+  }
+  .note-print :is(p, table, blockquote, figure) {
+    margin: 0.55em 0;
+  }
+  .note-print ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .note-print ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .note-print table {
+    border-collapse: collapse;
+  }
+  .note-print :is(td, th) {
+    border: 1px solid #b8bec8;
+    padding: 4pt 6pt;
+    vertical-align: top;
+    text-align: left;
+  }
+  .note-print :is(td, th) p {
+    margin: 0;
+  }
+  .note-print blockquote {
+    padding-left: 10pt;
+    border-left: 2pt solid #bdc9db;
+  }
+  .note-print :is(.tableWrapper, pre) {
+    overflow: visible !important;
+    max-height: none !important;
+    white-space: pre-wrap;
+  }
+  .note-print table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed;
+  }
+  .note-print col {
+    width: auto !important;
+  }
+  .note-print tr,
+  .note-print figure {
+    break-inside: avoid;
+  }
+  .note-print img {
+    max-width: 100%;
+  }
+}

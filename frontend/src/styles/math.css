@@ -1,0 +1,8 @@
+.katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.math-source {
+  overflow-wrap: anywhere;
+}
